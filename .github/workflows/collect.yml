@@ -8,6 +8,9 @@ on:
       langs:
         description: "Languages (en = English, hi = Hindi)"
         default: "en,hi"
+      details:
+        description: "none = only the list, all = list and details, wanted = details of slugs in wanted.txt"
+        default: "none"
 permissions:
   contents: write
 jobs:
@@ -24,6 +27,7 @@ jobs:
         env:
           LIMIT: ${{ github.event.inputs.limit }}
           LANGS: ${{ github.event.inputs.langs }}
+          DETAILS: ${{ github.event.inputs.details }}
       - name: Save results to the repo
         if: always()
         run: |
