@@ -1,22 +1,39 @@
-Mode: QUICK TEST  limit=30  langs=['en', 'hi']
-Asked for 100 per page, got 100. Total schemes: 5162. Using size=100.
-No filter: total=5162, collected 100
-Filter gender=Male: total=357
-Filter gender=Female: total=829
+Mode: FULL  limit=0  langs=['en', 'hi']
+Asked for 100 per page, got 100. Total schemes: 5222. Using size=100.
+No filter: total=5222, collected 5123
+Facet {'display': 'ComboBoxFacet', 'identifier': 'beneficiaryState', 'label': 'State', 'type': 'RefinementSelectFacet'}: 36 options, e.g. ['All', 'Gujarat', 'Uttarakhand', 'Rajasthan', 'Madhya Pradesh', 'Goa']
+Facet {'display': 'ListFacet', 'identifier': 'schemeCategory', 'label': 'Scheme Category', 'type': 'RefinementSelectFacet'}: 15 options, e.g. ['Social welfare & Empowerment', 'Education & Learning', 'Agriculture,Rural & Environment', 'Business & Entrepreneurship', 'Women and Child', 'Skills & Employment']
+Facet {'display': 'ListFacet', 'identifier': 'gender', 'label': 'Gender', 'type': 'RefinementSelectFacet'}: 4 options, e.g. ['All', 'Female', 'Male', 'Transgender']
+Facet {'display': 'ListFacet', 'identifier': 'age', 'label': 'Age', 'type': 'RefinementSelectFacet'}: 0 options, e.g. []
+Facet {'display': 'ComboBoxFacet', 'identifier': 'age-general', 'label': 'Age', 'type': 'RangeFacet'}: 12 options, e.g. ['0', '10', '20', '30', '40', '50']
+Facet {'display': 'ListFacet', 'identifier': 'caste', 'label': 'Caste', 'type': 'RefinementSelectFacet'}: 7 options, e.g. ['All', 'Scheduled Caste (SC)', 'Scheduled Tribe (ST)', 'Other Backward Class (OBC)', 'General', 'Particularly Vulnerable Tribal Group (PVTG)']
+Facet {'display': 'ComboBoxFacet', 'identifier': 'nodalMinistryName', 'label': 'Ministry Name', 'type': 'RefinementSelectFacet'}: 53 options, e.g. ['Ministry Of Social Justice and Empowerment', 'Ministry of Education', 'Ministry Of Science And Technology', 'Ministry Of Commerce And Industry', 'Ministry Of Agriculture and Farmers Welfare', 'Ministry Of Micro, Small and Medium Enterprises']
+Facet {'display': 'ListFacet', 'identifier': 'level', 'label': 'Level', 'type': 'RefinementSelectFacet'}: 2 options, e.g. ['State', 'Central']
+Facet {'display': 'ListFacet', 'identifier': 'residence', 'label': 'Residence', 'type': 'RefinementSelectFacet'}: 3 options, e.g. ['Both', 'Rural', 'Urban']
+Facet {'display': 'SingleCheckBoxFacet', 'identifier': 'minority', 'label': 'Minority', 'type': 'CustomFacet'}: 2 options, e.g. ['No', 'Yes']
+Facet {'display': 'SingleCheckBoxFacet', 'identifier': 'disability', 'label': 'Differently Abled', 'type': 'CustomFacet'}: 2 options, e.g. ['No', 'Yes']
+Facet {'display': 'ListFacet', 'identifier': 'benefitTypes', 'label': 'Benefit Type', 'type': 'RefinementSelectFacet'}: 3 options, e.g. ['Cash', 'In Kind', 'Composite']
+Facet {'display': 'SingleCheckBoxFacet', 'identifier': 'dbtScheme', 'label': 'DBT Scheme', 'type': 'CustomFacet'}: 2 options, e.g. ['No', 'Yes']
+Facet {'display': 'ListFacet', 'identifier': 'maritalStatus', 'label': 'Marital Status', 'type': 'RefinementSelectFacet'}: 6 options, e.g. ['All', 'Never Married', 'Widowed', 'Married', 'Divorced', 'Separated']
+Facet {'display': 'ComboBoxFacet', 'identifier': 'disabilityPercentage', 'label': 'Disability Percentage', 'type': 'RangeFacet'}: 11 options, e.g. ['0', '10', '20', '30', '40', '50']
+Facet {'display': 'SingleCheckBoxFacet', 'identifier': 'isBpl', 'label': 'Below Poverty Line', 'type': 'CustomFacet'}: 2 options, e.g. ['No', 'Yes']
+Facet {'display': 'SingleCheckBoxFacet', 'identifier': 'isEconomicDistress', 'label': 'Economic Distress', 'type': 'CustomFacet'}: 2 options, e.g. ['No', 'Yes']
+Facet {'display': 'SingleCheckBoxFacet', 'identifier': 'isGovEmployee', 'label': 'Government Employee', 'type': 'CustomFacet'}: 2 options, e.g. ['No', 'Yes']
+Facet {'display': 'ListFacet', 'identifier': 'employmentStatus', 'label': 'Employment Status', 'type': 'RefinementSelectFacet'}: 4 options, e.g. ['All', 'Employed', 'Self-Employed/ Entrepreneur', 'Unemployed']
+Facet {'display': 'SingleCheckBoxFacet', 'identifier': 'isStudent', 'label': 'Student', 'type': 'CustomFacet'}: 2 options, e.g. ['No', 'Yes']
+Facet {'display': 'ComboBoxFacet', 'identifier': 'occupation', 'label': 'Occupation', 'type': 'RefinementSelectFacet'}: 20 options, e.g. ['All', 'Farmer', 'Construction Worker', 'Unorganized Worker', 'Fishermen', 'Artists']
+Facet {'display': 'ListFacet', 'identifier': 'applicationMode', 'label': 'Application Mode', 'type': 'RefinementSelectFacet'}: 3 options, e.g. ['Offline', 'Online', 'Online - via CSC']
+Facet {'display': 'ListFacet', 'identifier': 'schemeType', 'label': 'Scheme Type', 'type': 'RefinementSelectFacet'}: 2 options, e.g. ['Central Sector Scheme', 'Centrally Sponsored Scheme']
+Filter gender=Male: total=358
+Filter gender=Female: total=831
 Filter gender=Transgender: total=32
-Filter age=15-19: total=4140
-Filter age=20-24: total=4149
-Filter age=25-29: total=4100
-Filter age=30-34: total=4066
-Filter age=35-39: total=3977
-Filter age=40-44: total=3889
-Filter age=45-49: total=3782
-Filter age=50-54: total=3611
-Filter age=55-59: total=3546
-Filter age=60-64: total=3343
-Filter age=65-69: total=2249
-Filter age=70-74: total=2201
-Filter age=75-100: total=2154
-Filter age=35-35: total=3975
-Fetching details for 30 schemes in ['en', 'hi']
+Filter age=0-13: total=958
+Filter age=35-35: total=4020
+Filter age=76-100: total=2147
+Levels: {'Central': 740, 'State': 4383}
+Categories: {'Social welfare & Empowerment': 1488, 'Education & Learning': 1184, 'Agriculture,Rural & Environment': 971, 'Business & Entrepreneurship': 823, 'Women and Child': 465, 'Skills & Employment': 403, 'Banking,Financial Services and Insurance': 352, 'Sports & Culture': 312, 'Health & Wellness': 296, 'Science, IT & Communications': 144, 'Housing & Shelter': 144, 'Transport & Infrastructure': 142, 'Travel & Tourism': 102, 'Utility & Sanitation': 61, 'Public Safety,Law & Justice': 35}
+Central schemes: 740. Top tags there: {'Student': 102, 'Financial Assistance': 87, 'Research': 77, 'Fellowship': 74, 'Scholarship': 65, 'Agriculture': 58, 'Education': 49, 'Internship': 46, 'Training': 45, 'Farmer': 44, 'Award': 39, 'Subsidy': 34, 'Farming': 27, 'Scheduled Caste': 26, 'Science': 25, 'Loan': 23, 'Grant': 23, 'Employment': 22, 'PhD': 21, 'Scientist': 20, 'Entrepreneur': 19, 'Person With Disability': 18, 'Institution': 18, 'Infrastructure': 18, 'Insurance': 17, 'DBT': 16, 'Health': 16, 'Skill': 16, 'Stipend': 15, 'Scheduled Tribe': 15, 'Entrepreneurship': 14, 'Innovation': 14, 'Business': 14, 'Technology': 13, 'Pension': 12, 'Youth': 12, 'Woman': 12, 'Women': 12, 'Empowerment': 12, 'Investment': 12, 'Startups': 12, 'MSME': 12, 'Fellow': 11, 'Industry': 11, 'Higher Education': 11, 'Incentive': 11, 'OBC': 11, 'Startup': 11, 'DPIIT': 11, 'Faculty': 10, 'SERB': 10, 'Culture': 10, 'Sports': 10, 'Rehabilitation': 10, 'Skill Development': 9, 'Students': 9, 'Awards': 9, 'Social Welfare': 9, 'Spices Board': 9, 'PwD': 9, 'Technical Education': 9, 'Sanitation': 9, 'School': 8, 'Reimbursement': 8, 'Equipment': 8, 'NGO': 8, 'Post Doctoral': 7, 'Manufacturer': 7, 'Other Backward Class': 7, 'UGC': 7, 'Senior Citizen': 7, 'Capacity Building': 7, 'Agricultural': 7, 'Development': 7, 'Ex-Servicemen': 7, 'Farmers': 7, 'PLI': 7, 'National': 6, 'Pre-Matric': 6, 'Artisan': 6}
+Gender-targeted: {'Male': 350, 'Female': 796, 'Transgender': 32}
+Schemes with an age limit: 4639
+Fetching details for 0 schemes in ['en', 'hi']
 Finished.
