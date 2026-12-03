@@ -25,9 +25,10 @@ HEAD = {
 DELAY = 0.4  # seconds between requests, so we do not overload their server
 LIMIT = int(os.environ.get("LIMIT") or 0)
 LANGS = [x.strip() for x in (os.environ.get("LANGS") or "en,hi").split(",") if x.strip()]
+DETAILS = (os.environ.get("DETAILS") or "all").strip()  # all | none | wanted (reads wanted.txt)
 GENDERS = ["Male", "Female", "Transgender"]
-AGE_BANDS = [(15, 19), (20, 24), (25, 29), (30, 34), (35, 39), (40, 44), (45, 49),
-             (50, 54), (55, 59), (60, 64), (65, 69), (70, 74), (75, 100)]
+# one query per exact age from 14 to 75, plus two edge groups
+AGE_QUERIES = [(0, 13)] + [(a, a) for a in range(14, 76)] + [(76, 100)]
 
 LOG = []
 
@@ -181,27 +182,67 @@ def main():
         }
     log(f"No filter: total={total}, collected {len(index)}")
 
-    # 3. which schemes does myScheme return for each gender and age band?
-    probes = [("gender", g, [{"identifier": "gender", "value": g}]) for g in GENDERS]
-    probes += [("age", f"{lo}-{hi}", [{"identifier": "age-general", "min": lo, "max": hi}]) for lo, hi in AGE_BANDS]
-    probes.append(("age", "35-35", [{"identifier": "age-general", "min": 35, "max": 35}]))
-    for kind, label, filt in probes:
+    # 3. which filters does myScheme offer? (names only, to learn what we can use)
+    try:
+        j = get_json(LIST_URL, {"lang": "en", "q": "[]", "keyword": "", "sort": "", "from": 0, "size": 1})
+        for fct in j["data"].get("facets", []):
+            ents = fct.get("entries") or []
+            names = [str(e.get("label")) for e in ents[:6]]
+            extra = {k: v for k, v in fct.items() if k not in ("entries",)}
+            log(f"Facet {extra}: {len(ents)} options, e.g. {names}")
+    except Exception as e:
+        log(f"Facet listing failed: {e}")
+
+    # 4. which schemes does myScheme return for each gender and exact age?
+    probes = [("gender", g, g, [{"identifier": "gender", "value": g}]) for g in GENDERS]
+    for lo, hi in AGE_QUERIES:
+        if quick and (lo, hi) != (35, 35):
+            continue
+        probes.append(("age", (lo, hi), f"{lo}-{hi}", [{"identifier": "age-general", "min": lo, "max": hi}]))
+    gender_hits = {}
+    age_hits = {}
+    for kind, key, label, filt in probes:
         try:
             got, tot = list_all(filt, size, first_page_only=quick)
         except Exception as e:
             log(f"Filter {kind}={label}: FAILED ({e})")
             continue
-        log(f"Filter {kind}={label}: total={tot}")
-        if quick or label == "35-35":
-            continue
-        key = "g" if kind == "gender" else "a"
-        for it in got:
-            slug = (it.get("fields") or {}).get("slug")
-            if slug in index:
-                index[slug][key].append(label)
+        if kind == "gender" or label in ("0-13", "35-35", "76-100") or quick:
+            log(f"Filter {kind}={label}: total={tot}")
+        slugset = {(it.get("fields") or {}).get("slug") for it in got}
+        (gender_hits if kind == "gender" else age_hits)[key] = slugset
+    if not quick:
+        for slug, rec in index.items():
+            rec["g"] = [g for g in GENDERS if g in gender_hits and slug in gender_hits[g]]
+            spans = []
+            for lo, hi in AGE_QUERIES:
+                if (lo, hi) in age_hits and slug in age_hits[(lo, hi)]:
+                    if spans and spans[-1][1] == lo - 1:
+                        spans[-1][1] = hi
+                    else:
+                        spans.append([lo, hi])
+            # None means "no age limit found" (appears for every age)
+            rec["a"] = None if spans == [[0, 100]] or not age_hits else spans
 
-    # 4. details of each scheme, in each language
+    # 5. summary of what we collected, so we can decide which schemes matter
+    from collections import Counter
+    log("Levels: " + str(dict(Counter(r["l"] for r in index.values()))))
+    cats = Counter(c for r in index.values() for c in r["c"])
+    log("Categories: " + str(dict(cats.most_common(30))))
+    central = [r for r in index.values() if r["l"] == "Central"]
+    tags = Counter(t for r in central for t in r["t"])
+    log(f"Central schemes: {len(central)}. Top tags there: " + str(dict(tags.most_common(80))))
+    log("Gender-targeted: " + str({g: sum(1 for r in index.values() if g in r['g']) for g in GENDERS}))
+    log("Schemes with an age limit: " + str(sum(1 for r in index.values() if r['a'] is not None)))
+    save_index(index, quick)
+
+    # 6. details of each scheme, in each language
     slugs = list(index.keys())
+    if DETAILS == "none":
+        slugs = []
+    elif DETAILS == "wanted" and os.path.exists("wanted.txt"):
+        want = {x.strip() for x in open("wanted.txt", encoding="utf-8") if x.strip()}
+        slugs = [x for x in slugs if x in want]
     if quick:
         slugs = slugs[:LIMIT]
     log(f"Fetching details for {len(slugs)} schemes in {LANGS}")
@@ -242,7 +283,6 @@ def save_index(index, quick):
         "generated": time.strftime("%Y-%m-%d"),
         "source": "myScheme.gov.in",
         "test_run": quick,
-        "age_bands": AGE_BANDS,
         "count": len(index),
         "schemes": list(index.values()),
     }
